@@ -1,0 +1,212 @@
+国地中心青龙
+
+cameras  // 相机数据
+│   ├── hand_left // 左手
+│   │   ├── color // 图像信息
+│   │   │   ├── data // 图像数组
+│   ├── hand_right // 右手
+│   │   ├── color // 图像信息
+│   │   │   ├── data // 图像数组
+│   ├── head // 头部
+│   │   ├── color // 图像信息
+│   │   │   ├── data // 图像数组
+joints  // 关节数据
+│   ├── action // 关节期望值
+│   │   ├── effector // 末端夹爪
+│   │   |   ├── position // N(行)*2(列)；N代表帧数，2代表左右2个末端夹爪
+│   │   ├── arm // 臂
+│   │   |   ├── postion // N(行)*14(列)；N代表帧数，14代表左右2个臂的自由度（单臂7自由度）
+│   ├── state // 关节实际值
+│   │   ├── effector // 末端夹爪
+│   │   |   ├── position // N(行)*2(列)；N代表帧数，2代表左右2个末端夹爪
+│   │   ├── arm // 臂
+│   │   |   ├── postion // N(行)*14(列)；N代表帧数，14代表左右2个臂的自由度（单臂7自由度）
+│   ├── parameters // 参数信息
+│   │   ├── camera // 相机
+│   │   │   ├── hand_left.json // 左手相机参数
+│   │   │   ├── hand_right.json // 右手相机参数
+│   │   │   ├── head.json // 头部相机参数
+metadata.json //元数据信息，包含采集设备、末端类型、相机帧率、关节信息等
+傅利叶GR-2
+
+cameras  // 相机数据
+│   ├── head_right //头部右侧相机
+│   │   ├── color // 图像信息
+│   │   │   ├── data // 图像数组
+│   ├── head_left // 头部左侧相机
+│   │   ├── color // 图像信息
+│   │   │   ├── data // 图像数组
+joints  // 关节数据
+│   ├── action // 关节期望值
+│   │   ├── arm // 臂
+│   │   |   ├── position // N(行)*14(列)
+│   │   ├── effector // 手
+│   │   |   ├── position // N(行)*12(列)；N代表帧数，12代表左右2个手的自由度（每只手6自由度）
+│   │   ├── end // 腕部末端
+│   │   |   ├── orientation //末端位姿；
+│   │   |   ├── position // (N,2,3)，三维坐标
+│   │   ├── head // 头部
+│   │   |   ├── position // N(行)*2(列)
+│   │   ├── leg // 腿
+│   │   |   ├── postion // N(行)*12(列)；
+│   │   ├── robot // 机体
+│   │   |   ├── angular //角度； N(行)*3(列)；
+│   │   |   ├── orientation //机体姿态；
+│   │   |   ├── position // N(行)*3(列)
+│   │   |   ├── velocity // 速度； N(行)*3(列)；
+│   │   ├── waist // 腰部
+│   │   |   ├── position // N(行)*1(列)；
+│   ├── state // 关节实际值
+│   │   ├── arm // 臂
+│   │   |   ├── position // N(行)*14(列)
+│   │   ├── effector // 手
+│   │   |   ├── position // N(行)*12(列)；N代表帧数，12代表左右2个手的自由度（每只手6自由度）
+│   │   ├── end // 腕部末端
+│   │   |   ├── orientation //末端位姿；
+│   │   |   ├── position // (N,2,3)，三维坐标
+│   │   ├── head // 头部
+│   │   |   ├── position // N(行)*2(列)
+│   │   ├── leg // 腿
+│   │   |   ├── postion // N(行)*12(列)；
+│   │   ├── robot // 机体
+│   │   |   ├── angular //角度； N(行)*3(列)；
+│   │   |   ├── orientation //机体姿态；
+│   │   |   ├── position // N(行)*3(列)
+│   │   |   ├── velocity // 速度； N(行)*3(列)；
+│   │   ├── waist // 腰部
+│   │   |   ├── position // N(行)*1(列)；
+│   ├── parameters // 参数信息
+│   │   ├── camera // 相机
+│   │   │   ├── head_left.json // 头部左侧相机参数
+│   │   │   ├── head_right.json // 头部右侧相机参数
+metadata.json //元数据信息，包含采集设备、末端类型、相机帧率、关节信息等
+智元A2-D
+
+cameras  // 相机数据
+│   ├── hand_left // 左手相机
+│   │   ├── color // RGB图像信息
+│   │   │   ├── data // 图像数组
+│   ├── hand_right // 右手相机
+│   │   ├── color // RGB图像信息
+│   │   │   ├── data // 图像数组
+│   ├── head // 头部相机
+│   │   ├── color // RGB图像信息
+│   │   │   ├── data // 图像数组
+│   │   └── depth // 深度信息
+│   │   │   ├── data // 图像数组
+joints  // 关节数据
+│   ├── action // 关节期望值
+│   │   ├── arm // 机械臂
+│   │   |   ├── position // N(行)*14(列)；N代表帧数，14代表左右2个臂的自由度（单臂7自由度）
+│   │   ├── effector // 末端
+│   │   |   ├── position // N(行)*2(列)；N代表帧数，2代表左右2个末端
+│   │   ├── head // 头部
+│   │   |   ├── postion // N(行)*2(列)；N代表帧数，2代表2个自由度（俯仰和周转）
+│   │   ├── robot // 除臂+末端+执行器外的其他关节数据
+│   │   |   ├── velocity // 机体速度 ，N(行)*2(列)；N代表帧数，2代表2个自由度（前进和转向）
+│   │   ├── waist // 腰部
+│   │   |   ├── postion // N(行)*2(列)；N代表帧数，2代表2个自由度（俯仰和升程）
+│   ├── state // 关节实际值
+│   │   ├── arm // 机械臂
+│   │   |   ├── position // N(行)*14(列)；N代表帧数，14代表左右2个臂的自由度（单臂7自由度）
+│   │   ├── effector // 末端
+│   │   |   ├── position // N(行)*2(列)；N代表帧数，2代表左右2个末端
+│   │   ├── head // 头部
+│   │   |   ├── postion // N(行)*2(列)；N代表帧数，2代表2个自由度（俯仰和周转）
+│   │   ├── robot // 除臂+末端+执行器外的其他关节数据
+│   │   |   ├── velocity // 机体速度 ，N(行)*2(列)；N代表帧数，2代表2个自由度（前进和转向）
+│   │   ├── waist // 腰部
+│   │   |   ├── postion // N(行)*2(列)；N代表帧数，2代表2个自由度（俯仰和升程）
+parameters  // 传感器外参
+│   ├── camera //
+│   |   ├── hand_left_params.json // 左手相机参数，包括内参、外参
+│   |   ├── hand_right_params.json // 右手相机参数，包括内参、外参
+│   |   ├── head_params.json // 头部相机参数，包括内参、外参
+metadata.json //元数据信息，包含采集设备、末端类型、相机帧率、关节信息等
+
+====================================
+数据格式验证总结
+====================================
+
+1. 摄像头配置验证
+
+| 机器人 | 文档配置 | 实际数据 | 状态 |
+|--------|----------|----------|------|
+| 青龙 | hand_left, hand_right, head | hand_left, hand_right, head | ✅ 一致 |
+| 傅利叶GR-2 | head_left, head_right | head_left, head_right | ✅ 一致 |
+| 智元A2-D | hand_left, hand_right, head | hand_left, hand_right, head | ✅ 一致 |
+
+2. 图像编码格式
+
+| 机器人 | 图像格式 | 特征 |
+|--------|----------|------|
+| 青龙 | JPEG | 0xFFD8FFE0, ~97KB/帧 |
+| 傅利叶GR-2 | PNG | 0x89504E47, ~463KB/帧 |
+| 智元A2-D | JPEG | 0xFFD8FFE0, ~247KB/帧 |
+
+3. 数据结构对比
+
+- 青龙 & 智元: 3个摄像头(双手+头部), JPEG格式
+- 傅利叶GR-2: 2个摄像头(头部左右), PNG格式(无损)
+
+
+================================================================================
+baihu-pack 压缩后格式
+================================================================================
+
+通过 `baihu-pack` 工具处理后，数据格式从 H5 转换为 MKV + HDF5 + JSON：
+
+处理前 (原始 H5 结构):
+```
+task/robot/
+├── episode_001.h5          # 普通 episode
+│   ├── cameras/
+│   │   ├── hand_left/color/data (JPEG/PNG 图像数组)
+│   │   ├── hand_right/color/data
+│   │   └── head/color/data
+│   │   └── head/depth/data (仅智元, 16-bit PNG)
+│   ├── joints/
+│   │   ├── action/effector/position
+│   │   ├── action/joint/position
+│   │   ├── state/effector/position
+│   │   ├── state/joint/position
+│   │   └── timestamp
+│   └── metadata.json
+├── episode_002.h5
+│   └── ...
+└── task/step4.h5/
+    ├── step4_001.h5        # step4 episode
+    │   └── ... (与普通 episode 结构相同)
+    └── step4_002.h5
+```
+
+处理后 (压缩后结构):
+```
+task/robot/
+├── episode_001/            # 普通 episode 目录
+│   ├── hand_left.mkv      # H.264 视频 (CRF=16, 高质量)
+│   ├── hand_right.mkv     # H.264 视频
+│   ├── head.mkv           # H.264 视频
+│   ├── head_depth.mkv     # FFV1 视频 (gray16le, 无损, 仅智元)
+│   ├── joints.h5          # joints 数据 (保留原结构)
+│   └── metadata.json      # 元数据
+├── episode_002/
+│   └── ...
+└── step4/                  # step4 子目录
+    ├── step4_001/          # step4 episode 目录
+    │   ├── hand_left.mkv
+    │   ├── hand_right.mkv
+    │   ├── head.mkv
+    │   ├── head_depth.mkv (仅智元)
+    │   ├── joints.h5
+    │   └── metadata.json
+    └── step4_002/
+        └── ...
+```
+
+压缩说明:
+- RGB 图像: JPEG/PNG → H.264 MKV (CRF=16, 视觉无损)
+- Depth 图像: 16-bit PNG → FFV1 MKV (gray16le, 完全无损)
+- Joints 数据: 原样保留到 HDF5
+- Metadata: 原样保留为 JSON
+- step4 和普通 episode 处理逻辑完全相同，仅输出目录不同
